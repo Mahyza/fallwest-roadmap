@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
   snapshotDate: "01.01.2027",
-  snapshotCommit: "3f80882",
+  snapshotCommit: "c2cbaa9",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -234,15 +234,15 @@ window.ROADMAP_DATA = {
     },
     {
       id: "p-1-10", code: "1.10", title: "Happen & „Neues“ in die Handy-App hochladen",
-      phase: "0.3.1", track: "human", owner: "human", effort: "S", baseStatus: "open", needsOrder: false, deps: [],
-      summary: "Die neuen Happen (127 gesamt) und News-Einträge aus Wellen 1–3 per sync.ps1 publish in die Grill-Me-App hochladen (wartet auf dein Go).",
-      items: ["tools/grill-me/sync.ps1 publish (erst auf Freigabe)"],
+      phase: "0.3.1", track: "human", owner: "human", effort: "S", baseStatus: "done", needsOrder: false, deps: [],
+      summary: "Grill-Me Runde 5 (14 Fragen), 127 Happen, News und die Verknüpfung zur Projekt-Landkarte sind nach Mahyza/grill-me-data hochgeladen.",
+      items: ["Runde 5 (Q5-001 bis Q5-014) veröffentlicht", "127 Happen, News & Projekt-Landkarte-Link synchronisiert"],
       source: "offene-punkte.md · 1.10"
     },
     {
       id: "p-1-direct", code: "1.3, 1.4, 1.11…", title: "Direkt entscheidbare Design-Fragen",
       phase: "0.3.1", track: "human", owner: "human", effort: "S", baseStatus: "open", needsOrder: false, deps: [],
-      summary: "Kleine Regel-Entscheidungen, die du jederzeit festlegen kannst (ohne auf den Playtest warten zu müssen).",
+      summary: "Kleine Regel-Entscheidungen, die du jederzeit festlegen kannst (alle live in Grill-Me Runde 5, ohne auf den Playtest warten zu müssen).",
       items: [
         "1.3 Kostenersparnis bei SpendsAll-Skills (G2-003, M)",
         "1.4 Wuchtschlag/Schwerer Schlag/Schildstoß: betäuben vs. wanken (G1-004)",
