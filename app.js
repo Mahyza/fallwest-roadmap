@@ -384,7 +384,12 @@
           }
         }
 
-        edgesSvg.appendChild(svgEl("path", { d, class: classes.join(" "), "marker-end": marker }));
+        const edgePath = svgEl("path", { d, class: classes.join(" "), "marker-end": marker });
+    edgePath.dataset.src = depId;
+    edgePath.dataset.target = n.id;
+    edgePath.dataset.done = isDoneEdge ? "1" : "0";
+    edgePath.dataset.dashed = (n.needsOrder || srcNode?.phase === "done") ? "1" : "0";
+    edgesSvg.appendChild(edgePath);
       }
     }
 
@@ -429,7 +434,41 @@
 
   function applyGraphHighlights() {
     if (state.view !== "graph") return;
-    renderGraph();
+    const focusId = state.hoveredId || state.selectedId;
+    const hasFocus = Boolean(focusId && lastPositions.has(focusId));
+    const upSet = hasFocus ? collectChain(focusId, "up") : new Set();
+    const downSet = hasFocus ? collectChain(focusId, "down") : new Set();
+
+    document.querySelectorAll("#graph-nodes .node-card").forEach((card) => {
+      const id = card.dataset.nodeId;
+      card.classList.toggle("node-selected", state.selectedId === id);
+      card.classList.toggle("node-upstream", hasFocus && id !== focusId && upSet.has(id));
+      card.classList.toggle("node-downstream", hasFocus && id !== focusId && downSet.has(id));
+      card.classList.toggle("node-dim", hasFocus && id !== focusId && !upSet.has(id) && !downSet.has(id));
+    });
+
+    document.querySelectorAll("#graph-edges .edge-path").forEach((edge) => {
+      const depId = edge.dataset.src;
+      const targetId = edge.dataset.target;
+      const isDone = edge.dataset.done === "1";
+      let marker = isDone ? "url(#arrow-done)" : "url(#arrow-default)";
+      let isUp = false;
+      let isDown = false;
+      let isDim = false;
+
+      if (hasFocus) {
+        isUp = (targetId === focusId || upSet.has(targetId)) && upSet.has(depId);
+        isDown = (depId === focusId || downSet.has(depId)) && downSet.has(targetId);
+        if (isUp) marker = "url(#arrow-up)";
+        else if (isDown) marker = "url(#arrow-down)";
+        else isDim = true;
+      }
+
+      edge.classList.toggle("edge-upstream", isUp);
+      edge.classList.toggle("edge-downstream", isDown);
+      edge.classList.toggle("edge-dim", isDim);
+      edge.setAttribute("marker-end", marker);
+    });
   }
 
   function applyTransform() {
@@ -897,7 +936,10 @@
   }, { passive: false });
 
   window.addEventListener("resize", () => {
-    if (state.view === "graph") applyTransform();
+    if (state.view === "graph") {
+      if (!state.selectedId) fitGraph();
+      else applyTransform();
+    }
   });
 
   // Initial render
