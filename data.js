@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
   snapshotDate: "01.01.2027",
-  snapshotCommit: "3a0c2ff",
+  snapshotCommit: "b13a8bd",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -396,37 +396,37 @@ window.ROADMAP_DATA = {
     },
     {
       id: "p-4-4", code: "4.4", title: "Gegner-Zauber unterbrechen & Buffs bannen",
-      phase: "0.5", track: "ai-05", owner: "ai", effort: "M", baseStatus: "open", needsOrder: true, deps: ["done-03-combat"],
-      summary: "Gegner-Kanalisierungen und Gegner-Buffs samt passenden Spieler-Skills und zwei Affixen.",
-      items: ["Unterbrechbare Gegner-Zauber", "Gegner-Buffs zum Bannen", "Passende Skills & 2 Affixe"],
+      phase: "0.5", track: "ai-05", owner: "ai", effort: "M", baseStatus: "done", needsOrder: true, deps: ["done-03-combat"],
+      summary: "Erledigt am 01.01.2027: Gegner-Zauber unterbrechen & Buffs bannen, neuer Skill Läuterung sowie 2 Affixe (Interrupt/Dispel).",
+      items: ["Unterbrechbare Gegner-Zauber & CastComponent.TryInterrupt", "BuffServer.RemoveBuffs & Dispel", "Skill Läuterung (Esperanza) & 2 Affixe"],
       source: "offene-punkte.md · 4.4 (G1-006, Q-017)"
     },
     {
       id: "p-16-3", code: "16.3", title: "Quest: Catalina & Marisols Orangenkisten",
-      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "open", needsOrder: true, deps: ["done-04-loot"],
-      summary: "Neue Stadt-Quest in Puerto Nuevo rund um Catalina und Marisols verschwundene Orangenkisten (Hinweis: 16.2 Elviras Ring ist bereits gebaut!).",
-      items: ["Dialoge, Quest-Ziel & Belohnung", "Verknüpfung mit 16.11 Finale"],
+      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "done", needsOrder: true, deps: ["done-04-loot"],
+      summary: "Erledigt am 01.01.2027: Quest orange_crates im Umland mit Dialogen für Catalina & Marisol.",
+      items: ["Dialoge, Quest-Ziel & Belohnung (165 XP)", "OrangeGrove QuestPlace im Umland"],
       source: "offene-punkte.md · 16.3 (Q-070)"
     },
     {
       id: "p-16-4", code: "16.4", title: "Spur am verfallenen Wachturm",
-      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "open", needsOrder: true, deps: ["done-02-world"],
-      summary: "Erkundungs- und Story-Spur am Wachturm im Umland von Puerto Nuevo.",
-      items: ["Interaktiver Fund / Hinweis am Turm", "Führt ins Solmarca-Finale (16.11)"],
+      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "done", needsOrder: true, deps: ["done-02-world"],
+      summary: "Erledigt am 01.01.2027: Quest watchtower_clue am verfallenen Wachturm im Umland, integriert in Álvaros Dialog.",
+      items: ["Watchtower QuestPlace & Truhen-Spur", "Verknüpft mit álvaro_dialog.tres (165 XP)"],
       source: "offene-punkte.md · 16.4 (Q-070)"
     },
     {
       id: "p-16-5", code: "16.5", title: "Diegos Taverne mit Essen & Gerüchten",
-      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "open", needsOrder: true, deps: ["done-04-loot"],
-      summary: "Ausbau von Diego in Puerto Nuevo mit Speisen-Auswahl und weltbauenden Gerüchten.",
-      items: ["Gerüchte-Gespräche", "Tavernen-Essen angebunden"],
+      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "done", needsOrder: true, deps: ["done-04-loot"],
+      summary: "Erledigt am 01.01.2027: Drei weltbauende Gerüchte in Diegos Tavernen-Dialog ergänzt.",
+      items: ["3 Gerüchte-Gespräche in diego_dialog.tres", "Tavernen-Essen war bereits angebunden"],
       source: "offene-punkte.md · 16.5 (Q-070)"
     },
     {
       id: "p-16-6", code: "16.6", title: "Pilars Chroniken der Welt",
-      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "open", needsOrder: true, deps: ["done-02-story"],
-      summary: "Pilar erzählt Hintergründe und Chroniken der Welt von Fallwest.",
-      items: ["Chronik-Dialoge in Puerto Nuevo"],
+      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "done", needsOrder: true, deps: ["done-02-story"],
+      summary: "Erledigt am 01.01.2027: Neuer Dialog pilar_dialog.tres mit Handel und 4 Chroniken (Kernland, Frostmark, Chlanbärge, Zarindascht).",
+      items: ["4 Chronik-Dialoge in Puerto Nuevo"],
       source: "offene-punkte.md · 16.6 (Q-070)"
     },
     {
