@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
   snapshotDate: "01.01.2027",
-  snapshotCommit: "8d17285",
+  snapshotCommit: "89b111b",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -281,10 +281,10 @@ window.ROADMAP_DATA = {
       source: "offene-punkte.md · 12.2 (Q1-001)"
     },
     {
-      id: "p-12-3", code: "12.3", title: "57 gegenseitige Slice-Zyklen abbauen",
+      id: "p-12-3", code: "12.3", title: "49 gegenseitige Slice-Zyklen abbauen",
       phase: "0.4", track: "ai-arch", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "61 → 57 gegenseitige Zyklen abgebaut (World ↔ Dungeon, Buffs, Items und Skills gelöst + Ratchet-Test). Nächster Schritt: weitere Zyklen (z. B. Teaching ↔ Trading, Enemies).",
-      items: ["Erledigt: World ↔ Dungeon / Buffs / Items / Skills", "Erledigt: SliceCycleTests.cs (Limit 57)", "Offen: Teaching ↔ Trading & restliche 57 Zyklen"],
+      summary: "61 → 49 gegenseitige Zyklen abgebaut (World ↔ Dungeon/Buffs/Items/Skills/Enemies, Teaching ↔ Trading, Pings ↔ Players, Enemies ↔ Skills/Quests, Savegames ↔ Crafting/Storage/Dungeon).",
+      items: ["Erledigt: 12 Zyklen gelöst (61 → 49)", "Erledigt: SliceCycleTests.cs (Limit 49)", "Offen: restliche 49 Zyklen (z. B. Players / Characters / Combat)"],
       source: "offene-punkte.md · 12.3 (Q1-002)"
     },
     {
@@ -324,9 +324,9 @@ window.ROADMAP_DATA = {
     },
     {
       id: "p-13-6", code: "13.6", title: "Tests für Steam-Verbindungen & Linux",
-      phase: "0.4", track: "ai-sys", owner: "ai", effort: "L", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "ISteamTransport-Interface für deterministische xUnit-Tests von SteamLobby/SteamMultiplayerPeer sowie optionaler Linux-Smoke-Runner.",
-      items: ["ISteamTransport-Abstraktion", "Timeout-/Abbruch-/Double-Join-Tests", "Linux-Headless-Smoke-Tests"],
+      phase: "0.4", track: "ai-sys", owner: "ai", effort: "L", baseStatus: "done", needsOrder: false, deps: ["done-031-w3"],
+      summary: "Erledigt am 01.01.2027: SteamPeerCore & SteamLobbyCore hinter Transport-Interfaces mit xUnit-Tests sowie Linux-Runner tests/run-tests.sh.",
+      items: ["SteamPeerCore & SteamLobbyCore", "SteamPeerCoreTests & SteamLobbyCoreTests", "Linux-Runner tests/run-tests.sh (--smoke / --filter)"],
       source: "offene-punkte.md · 13.6 (T1-002)"
     },
     {
@@ -366,9 +366,9 @@ window.ROADMAP_DATA = {
     },
     {
       id: "p-15-5", code: "15.5", title: "Doppelten Code in Werkzeugen aufräumen",
-      phase: "0.4", track: "ai-10", owner: "ai", effort: "S", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "TestPaths & Find-Godot am 01.01.2027 gebündelt; offen ist nur noch die Entscheidung zu tools/grill-me/index.html (Desktop) vs. PWA.",
-      items: ["TestPaths in 7 Testdateien erledigt", "Find-Godot in common.ps1 erledigt", "Offen: Grill-Me Desktop-HTML vs. PWA"],
+      phase: "0.4", track: "ai-10", owner: "ai", effort: "S", baseStatus: "done", needsOrder: false, deps: ["done-031-w3"],
+      summary: "Erledigt am 01.01.2027: TestPaths & alle vier Find-Godot-Stellen (inkl. neighbours/run.ps1) in common.ps1 gebündelt; Desktop-HTML bleibt bewusst lokal für server.py.",
+      items: ["TestPaths in 7 Testdateien gebündelt", "Find-Godot nur noch in tools/common.ps1", "Desktop-HTML lokal / PWA primär abgegrenzt"],
       source: "offene-punkte.md · 15.5 (Q3-002)"
     },
     {
