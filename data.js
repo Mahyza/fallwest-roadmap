@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
   snapshotDate: "01.01.2027",
-  snapshotCommit: "aae3372",
+  snapshotCommit: "8d17285",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -275,23 +275,23 @@ window.ROADMAP_DATA = {
     // --- PARALLELE KI-TRACKS (0.4 Technik, Audio, Netzwerk, QA, Doku) ---
     {
       id: "p-12-2", code: "12.2", title: "Common & Services von Features entkoppeln",
-      phase: "0.4", track: "ai-arch", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "Rückwärts-Imports aus Common/ und Services/ in Features/ sowie Zyklus Controls ↔ Network auflösen und per C#-Architekturtest absichern.",
-      items: ["ShareTeam → Features/Combat", "AttackSignal / FigureVisual entkoppeln", "LanDiscovery per Callback", "Controls ↔ Network trennen", "C#-Architekturtest anlegen"],
+      phase: "0.4", track: "ai-arch", owner: "ai", effort: "M", baseStatus: "done", needsOrder: false, deps: ["done-031-w3"],
+      summary: "Erledigt am 01.01.2027: Common/ und Services/ über Interfaces und Delegate von Features/ entkoppelt, ShareTeam verschoben und per C#-Architekturtest abgesichert.",
+      items: ["AttackSignalKind / IFigureAction / IFigureCaster / IFigureHealth", "ShareTeam → Features/Combat/TeamUtils", "LanDiscovery.CleanName Delegate", "ArchitectureRulesTests.cs"],
       source: "offene-punkte.md · 12.2 (Q1-001)"
     },
     {
-      id: "p-12-3", code: "12.3", title: "52 gegenseitige Slice-Zyklen abbauen",
-      phase: "0.4", track: "ai-arch", owner: "ai", effort: "L", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "Schrittweise gegenseitige Feature-Abhängigkeiten reduzieren — zuerst World ↔ Dungeon und Teaching ↔ Trading.",
-      items: ["World ↔ Dungeon (MapExit) lösen", "Teaching ↔ Trading entkoppeln", "Fan-Out in Players / Characters / Dialogs senken"],
+      id: "p-12-3", code: "12.3", title: "57 gegenseitige Slice-Zyklen abbauen",
+      phase: "0.4", track: "ai-arch", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
+      summary: "61 → 57 gegenseitige Zyklen abgebaut (World ↔ Dungeon, Buffs, Items und Skills gelöst + Ratchet-Test). Nächster Schritt: weitere Zyklen (z. B. Teaching ↔ Trading, Enemies).",
+      items: ["Erledigt: World ↔ Dungeon / Buffs / Items / Skills", "Erledigt: SliceCycleTests.cs (Limit 57)", "Offen: Teaching ↔ Trading & restliche 57 Zyklen"],
       source: "offene-punkte.md · 12.3 (Q1-002)"
     },
     {
       id: "p-12-1", code: "12.1 (Rest)", title: "Weitere große Klassen teilen",
-      phase: "0.4", track: "ai-arch", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "WorldMap ist fertig aufgeteilt. Nach Bedarf folgen Player, CharacterModel, Controls, SaveManager und InventoryComponent.",
-      items: ["Player.cs (476+ Z.)", "CharacterModel.cs (462+ Z.)", "Controls.cs (454+ Z.)", "SaveManager.cs (Migrationen auslagern)", "InventoryComponent.cs"],
+      phase: "0.4", track: "ai-arch", owner: "ai", effort: "M", baseStatus: "done", needsOrder: false, deps: ["done-031-w3"],
+      summary: "Erledigt am 01.01.2027: WorldMap sowie alle 5 verbliebenen großen Klassen (CharacterModel, SaveManager, Controls, Player, InventoryComponent) in Hilfsklassen aufgeteilt.",
+      items: ["CharacterModel → CharacterPoseBlender (360 Z.)", "SaveManager → CharacterSaveSerializer (381 Z.)", "Controls → ControlMap (428 Z.)", "Player → PlayerMovementGuard (509 Z.)", "InventoryComponent → InventoryRules (556 Z.)"],
       source: "offene-punkte.md · 12.1 (Q2-001)"
     },
     {
