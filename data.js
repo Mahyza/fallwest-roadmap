@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
   snapshotDate: "01.01.2027",
-  snapshotCommit: "b13a8bd",
+  snapshotCommit: "1141ef1",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -45,7 +45,7 @@ window.ROADMAP_DATA = {
     {
       id: "root-05",
       title: "Patch 0.5 — Solmarca abrunden",
-      desc: "Alle entschieden, noch nichts davon gebaut (startet auf Auftrag)",
+      desc: "Komplett umgesetzt (Wellen 5a–5c)",
       nodes: ["p-6-1", "p-16-1", "p-4-4", "p-16-3", "p-16-4", "p-16-5", "p-16-6", "p-16-7", "p-16-8", "p-9-7"]
     },
     {
@@ -389,9 +389,9 @@ window.ROADMAP_DATA = {
     },
     {
       id: "p-16-1", code: "16.1", title: "Dungeon „Die Kornstollen“ (Trigales)",
-      phase: "0.5", track: "ai-05", owner: "ai", effort: "L", baseStatus: "open", needsOrder: true, deps: ["done-031-w3", "p-6-1"],
-      summary: "Neuer Dungeon bei Trigales mit Wilderern, Fallenstellern, Tunnel-Schleimen und dem Fallenmeister als Boss. Einstieg über Jimenas Nachtlichter.",
-      items: ["Neuer Dungeon samt Boss-Arena & Fallenmeister", "Boss-Legendary nach Q-011", "Einstieg über Jimenas Nachtlichter"],
+      phase: "0.5", track: "ai-05", owner: "ai", effort: "L", baseStatus: "done", needsOrder: true, deps: ["done-031-w3", "p-6-1"],
+      summary: "Erledigt am 01.01.2027: Multi-Dungeon-Architektur (DungeonCatalog), 3 feste Ebenen (Lv 6–8, ohne Endlosmodus) in den Westhügeln von Trigales mit 5 neuen Gegnern, Fallenmeister Don Zorro und Boss-Legendary.",
+      items: ["Multi-Dungeon über DungeonCatalog (MapKind unverändert)", "5 neue Gegner inkl. Fallenmeister Don Zorro", "Boss-Legendary Handschuhe des Fallenmeisters (+2 Fallen)", "Eingang in Trigales & Jimenas Nachtlichter-Quest"],
       source: "offene-punkte.md · 16.1 (Q-056, Q2-021)"
     },
     {
