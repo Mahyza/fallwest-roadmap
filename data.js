@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
   snapshotDate: "01.01.2027",
-  snapshotCommit: "1141ef1",
+  snapshotCommit: "f0eda50",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -281,10 +281,10 @@ window.ROADMAP_DATA = {
       source: "offene-punkte.md · 12.2 (Q1-001)"
     },
     {
-      id: "p-12-3", code: "12.3", title: "49 gegenseitige Slice-Zyklen abbauen",
+      id: "p-12-3", code: "12.3", title: "44 gegenseitige Slice-Zyklen abbauen",
       phase: "0.4", track: "ai-arch", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "61 → 49 gegenseitige Zyklen abgebaut (World ↔ Dungeon/Buffs/Items/Skills/Enemies, Teaching ↔ Trading, Pings ↔ Players, Enemies ↔ Skills/Quests, Savegames ↔ Crafting/Storage/Dungeon).",
-      items: ["Erledigt: 12 Zyklen gelöst (61 → 49)", "Erledigt: SliceCycleTests.cs (Limit 49)", "Offen: restliche 49 Zyklen (z. B. Players / Characters / Combat)"],
+      summary: "61 → 44 gegenseitige Zyklen abgebaut (zuletzt 5 weitere: Buffs ↔ Characters/Enemies, Players ↔ Quests/Savegames, Stats ↔ Proficiencies).",
+      items: ["Erledigt: 17 Zyklen gelöst (61 → 44)", "Erledigt: SliceCycleTests.cs (Limit 44)", "Offen: restliche 44 Zyklen"],
       source: "offene-punkte.md · 12.3 (Q1-002)"
     },
     {
@@ -296,9 +296,9 @@ window.ROADMAP_DATA = {
     },
     {
       id: "p-9-3", code: "9.3", title: "UI-Klänge, Regler & Stimmenlimit",
-      phase: "0.4", track: "ai-sys", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["done-04-audio"],
-      summary: "Prozedurale UI-Sounds (Knöpfe, Handel, Lernen, Skillchecks, Sperre) mit eigenem Bus/Regler und Voice-Limit in Sounds.PlayAt.",
-      items: ["tools/sounds/build_ui_sounds.py anlegen", "UI-Audio-Bus & Regler in OptionsPanel", "Voice-Limit/Stealing in Sounds.PlayAt"],
+      phase: "0.4", track: "ai-sys", owner: "ai", effort: "M", baseStatus: "done", needsOrder: false, deps: ["done-04-audio"],
+      summary: "Erledigt am 01.01.2027: 6 prozedurale UI-Sounds (Ui/Sounds/), eigener Audio-Bus Ui mit Regler im OptionsPanel und VoiceLimiter (24 Welt / 12 lokal / 8 UI).",
+      items: ["tools/sounds/build_ui_sounds.py & 6 WAVs", "Ui-Audio-Bus & Regler in OptionsPanel", "VoiceLimiter<T> + VoiceLimiterTests.cs"],
       source: "offene-punkte.md · 9.3 (E4-002)"
     },
     {
@@ -373,9 +373,9 @@ window.ROADMAP_DATA = {
     },
     {
       id: "p-15-7", code: "15.7", title: "Ideensammlung & Vergleich kürzen",
-      phase: "0.4", track: "ai-10", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: [],
-      summary: "Große Append-only-Dokumente konsolidieren und überholte Blöcke eindeutig markieren.",
-      items: ["docs/ideensammlung.md (149 KB) konsolidieren", "docs/vergleich-mahyza-quest.md (71 KB) als Abschluss markieren"],
+      phase: "0.4", track: "ai-10", owner: "ai", effort: "M", baseStatus: "done", needsOrder: false, deps: [],
+      summary: "Erledigt am 01.01.2027: Vergleichsdokument als abgeschlossen markiert und konsolidierte Statustabelle in docs/ideensammlung.md ergänzt.",
+      items: ["docs/vergleich-mahyza-quest.md Abschlussbanner", "docs/ideensammlung.md konsolidierte Statustabelle"],
       source: "offene-punkte.md · 15.7 (O1-002)"
     },
 
