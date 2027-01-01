@@ -5,7 +5,7 @@
   const SVG_NS = "http://www.w3.org/2000/svg";
 
   const STATUS_LABEL = {
-    done: "Erledigt",
+    done: "✓ Erledigt",
     "ready-ai": "Sofort (KI)",
     "ready-human": "Du bist dran",
     blocked: "Geblockt",
@@ -221,7 +221,7 @@
     card.appendChild(el("div", "node-title", n.title));
 
     const footer = el("div", "node-footer");
-    footer.appendChild(el("span", "", STATUS_LABEL[st]));
+    footer.appendChild(el("span", "status-pill", STATUS_LABEL[st]));
     const unmet = getUnmetDeps(n);
     if (st === "blocked" && unmet.length > 0) {
       footer.appendChild(el("span", "", `wartet: ${unmet.length}`));
@@ -284,7 +284,7 @@
       });
 
       const x = SIDE_PAD + cIdx * (COL_W + COL_GAP);
-      const colHeader = el("div", "graph-col-header");
+      const colHeader = el("div", "graph-col-header" + (activeCols[cIdx].id === "done" ? " col-done" : ""));
       colHeader.style.left = `${x}px`;
       colHeader.style.width = `${COL_W}px`;
       colHeader.appendChild(el("div", "col-title", activeCols[cIdx].title));
@@ -313,9 +313,9 @@
     const defs = svgEl("defs");
     for (const [id, color] of [
       ["arrow-default", "#8ea0bf"],
-      ["arrow-done", "#34d399"],
+      ["arrow-done", "#4ade80"],
       ["arrow-up", "#f59e0b"],
-      ["arrow-down", "#2dd4bf"]
+      ["arrow-down", "#38bdf8"]
     ]) {
       const marker = svgEl("marker", {
         id,
