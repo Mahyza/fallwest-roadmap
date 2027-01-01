@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; script-src 'self';">
+  <title>A Tale From Fallwest — Projekt-Landkarte</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-title-row">
+        <h1>A Tale From Fallwest</h1>
+        <span class="version-pill" id="snapshot-pill">Stand 01.01.2027 · 3f80882</span>
+      </div>
+      <p class="brand-sub">Interaktive Projekt-Landkarte: Was steht schon, was hängt wovon ab und was kann sofort parallel laufen?</p>
+    </div>
+
+    <div class="progress-block">
+      <div class="progress-meta">
+        <span>Fortschritt (aktive Knoten inkl. Simulation)</span>
+        <strong id="progress-label">0 %</strong>
+      </div>
+      <div class="progress-track" role="progressbar" aria-label="Projektfortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+      <div class="kpi-row" id="kpi-row"></div>
+    </div>
+  </header>
+
+  <nav class="toolbar" aria-label="Ansicht und Filter">
+    <div class="view-tabs" role="tablist">
+      <button type="button" class="tab active" data-view="graph" role="tab" aria-selected="true">Abhängigkeits-Graph</button>
+      <button type="button" class="tab" data-view="lanes" role="tab" aria-selected="false">Parallel-Spuren</button>
+      <button type="button" class="tab" data-view="tree" role="tab" aria-selected="false">Baumansicht</button>
+    </div>
+
+    <div class="filter-group" id="status-chips">
+      <button type="button" class="chip active" data-status="all">Alle</button>
+      <button type="button" class="chip chip-ready-ai" data-status="ready-ai">Sofort (KI)</button>
+      <button type="button" class="chip chip-ready-human" data-status="ready-human">Du bist dran</button>
+      <button type="button" class="chip chip-blocked" data-status="blocked">Geblockt</button>
+      <button type="button" class="chip chip-done" data-status="done">Erledigt</button>
+      <button type="button" class="chip chip-later" data-status="later">Später</button>
+    </div>
+
+    <div class="controls-right">
+      <select id="phase-filter" aria-label="Nach Patch filtern">
+        <option value="all">Alle Phasen</option>
+        <option value="done">Erledigt (0.1–0.3.1)</option>
+        <option value="0.3.1">0.3.1 &amp; Tests</option>
+        <option value="0.4">0.4 Technik &amp; Qualität</option>
+        <option value="0.5">0.5 Solmarca</option>
+        <option value="1.0">1.0 Puerta del Rey</option>
+        <option value="release">Veröffentlichung</option>
+        <option value="later">Später / Auf Eis</option>
+      </select>
+
+      <label class="toggle">
+        <input type="checkbox" id="toggle-done" checked>
+        <span>Erledigt</span>
+      </label>
+
+      <label class="toggle">
+        <input type="checkbox" id="toggle-later">
+        <span>Später</span>
+      </label>
+
+      <input type="search" id="search-input" placeholder="Suche (ID, Titel, Inhalt)…" aria-label="Knoten durchsuchen">
+
+      <button type="button" class="btn btn-sim-reset hidden" id="sim-reset-btn">Simulation zurücksetzen</button>
+    </div>
+  </nav>
+
+  <main class="workspace">
+    <section class="stage-wrap" id="stage-wrap">
+      <div class="graph-toolbar" id="graph-toolbar">
+        <button type="button" class="btn btn-sm" id="zoom-out" title="Verkleinern">−</button>
+        <span class="zoom-readout" id="zoom-readout">100 %</span>
+        <button type="button" class="btn btn-sm" id="zoom-in" title="Vergrößern">+</button>
+        <button type="button" class="btn btn-sm" id="zoom-fit" title="Alles einpassen">Einpassen</button>
+        <span class="stage-hint">Ziehen zum Verschieben · Scrollen zum Zoomen · Klick für Details &amp; Pfad</span>
+      </div>
+
+      <div class="tree-toolbar hidden" id="tree-toolbar">
+        <button type="button" class="btn btn-sm" id="tree-expand-all">Alle aufklappen</button>
+        <button type="button" class="btn btn-sm" id="tree-collapse-all">Alle zuklappen</button>
+        <span class="stage-hint">Klicke auf einen Zweig, um Unterpunkte und Abhängigkeiten zu öffnen</span>
+      </div>
+
+      <div class="stage" id="stage">
+        <div class="graph-viewport hidden" id="graph-viewport">
+          <div class="graph-canvas" id="graph-canvas">
+            <svg class="graph-edges" id="graph-edges"></svg>
+            <div class="graph-columns" id="graph-columns"></div>
+            <div class="graph-nodes" id="graph-nodes"></div>
+          </div>
+        </div>
+        <div class="lanes-view hidden" id="lanes-view"></div>
+        <div class="tree-view hidden" id="tree-view"></div>
+      </div>
+
+      <footer class="legend">
+        <span class="legend-item"><span class="dot dot-done"></span>Erledigt</span>
+        <span class="legend-item"><span class="dot dot-ready-ai"></span>Sofort &amp; parallel (KI)</span>
+        <span class="legend-item"><span class="dot dot-ready-human"></span>Du bist dran</span>
+        <span class="legend-item"><span class="dot dot-blocked"></span>Geblockt (wartet)</span>
+        <span class="legend-item"><span class="dot dot-later"></span>Später / Auf Eis</span>
+        <span class="legend-sep">|</span>
+        <span class="legend-item"><span class="line-solid"></span>Pflicht-Abhängigkeit</span>
+        <span class="legend-item"><span class="line-dashed"></span>Vorgänger / Inhalt auf Auftrag</span>
+      </footer>
+    </section>
+
+    <aside class="drawer closed" id="detail-drawer" aria-label="Details zum Knoten">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-badges" id="drawer-badges"></div>
+          <h2 id="drawer-title">Knoten auswählen</h2>
+        </div>
+        <button type="button" class="btn btn-sm btn-close" id="drawer-close" aria-label="Schließen">×</button>
+      </div>
+      <div class="drawer-body" id="drawer-body"></div>
+    </aside>
+  </main>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
