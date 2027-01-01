@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
   snapshotDate: "01.01.2027",
-  snapshotCommit: "c2cbaa9",
+  snapshotCommit: "aae3372",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -21,7 +21,7 @@ window.ROADMAP_DATA = {
     {
       id: "root-done",
       title: "Was wir schon haben (0.1–0.3.1)",
-      desc: "Stand 01.01.2027 nach Commit 3f80882 — alle erledigten Meilensteine",
+      desc: "Stand 01.01.2027 nach Commit aae3372 — alle erledigten Meilensteine",
       nodes: [
         "done-01-core", "done-01-combat", "done-01-world",
         "done-02-world", "done-02-story", "done-02-sys",
@@ -303,23 +303,23 @@ window.ROADMAP_DATA = {
     },
     {
       id: "p-13-9", code: "13.9 (Rest)", title: "Letzte White-Box-Zugriffe in map_window.gd",
-      phase: "0.4", track: "ai-sys", owner: "ai", effort: "S", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "Drei verbliebene private Feldzugriffe durch Read-only-Properties ersetzen.",
-      items: ["DungeonRegion._shown", "DungeonPicture._parts", "DungeonMap._explored"],
+      phase: "0.4", track: "ai-sys", owner: "ai", effort: "S", baseStatus: "done", needsOrder: false, deps: ["done-031-w3"],
+      summary: "Erledigt am 01.01.2027: private Feldzugriffe durch ShownArea, Drawing.Parts und ExploredParts ersetzt.",
+      items: ["DungeonRegion.ShownArea", "DungeonPicture.Parts", "DungeonMap.ExploredParts"],
       source: "offene-punkte.md · 13.9 (T2-004)"
     },
     {
       id: "p-13-10", code: "13.10", title: "Mehr Prüfungen für Daten & Koordinaten",
-      phase: "0.4", track: "ai-sys", owner: "ai", effort: "S", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "Automatische Drift- und Integritätsprüfungen für Szenen, MapWindow-Rects und Item-Daten ausbauen.",
-      items: ["Koordinaten-/Drift-Checks (Q-029)", "Weitere .tres-Datenprüfungen (Q-032)"],
+      phase: "0.4", track: "ai-sys", owner: "ai", effort: "S", baseStatus: "done", needsOrder: false, deps: ["done-031-w3"],
+      summary: "Erledigt am 01.01.2027: DataConsistencyTests prüft .tres-Pfade (Case-sensitiv), 83 Item-IDs/Keys, Dungeon-Szenen & Weltkarten-Rects.",
+      items: ["DataConsistencyTests.cs (4 Tests, 0 Fehler)", "Localization/*.csv & MapWindow.tscn abgeglichen"],
       source: "offene-punkte.md · 13.10"
     },
     {
       id: "p-3-29", code: "3.29", title: "Drei schwankende Tests stabilisieren",
-      phase: "0.4", track: "ai-sys", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "Ursachen für Flakiness in drei Tests finden und sauber beheben.",
-      items: ["lan_characters (Ursache offen)", "lan_inventory (Ursache offen)", "skills_mage (vermutlich kritische Treffer)"],
+      phase: "0.4", track: "ai-sys", owner: "ai", effort: "M", baseStatus: "done", needsOrder: false, deps: ["done-031-w3"],
+      summary: "Erledigt am 01.01.2027: skills_mage (3 Stichproben gegen Crits), lan_characters & lan_inventory (deterministische Signale/waits).",
+      items: ["lan_characters (83/83 stabil)", "lan_inventory (37/37 stabil)", "skills_mage (14/14 stabil)"],
       source: "offene-punkte.md · 3.29"
     },
     {
@@ -331,23 +331,23 @@ window.ROADMAP_DATA = {
     },
     {
       id: "p-10-3", code: "10.3", title: "Gast-Charaktere an SteamID / LAN-Code binden",
-      phase: "0.4", track: "ai-sys", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["done-03-coop"],
-      summary: "Schutz vor Verwechslung/Übernahme von Gast-Charakteren: primär SteamID, im LAN per Einmal-Code.",
-      items: ["SteamID als Primärschlüssel", "LAN-Einmal-Code zur Zuordnung", "Warnung bei doppelter lokaler ID"],
+      phase: "0.4", track: "ai-sys", owner: "ai", effort: "M", baseStatus: "done", needsOrder: false, deps: ["done-03-coop"],
+      summary: "Erledigt am 01.01.2027: SteamID serverseitig aus Handshake, exportierbarer LAN-Code & Einmal-Übertragungscode (XXXX-XXXX).",
+      items: ["GuestIdentityRules.cs + 27 Tests", "Einmal-Übertragungscode LAN→Steam", "Warnung bei doppelter ID"],
       source: "offene-punkte.md · 10.3 (Q-019, Q2-017)"
     },
     {
       id: "p-10-4", code: "10.4", title: "Host-Plausibilitätsprüfung (Bewegung & LOS)",
-      phase: "0.4", track: "ai-sys", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["done-03-coop"],
-      summary: "Host prüft Bewegung, Karten-Berechtigung und Sichtlinie bei Interaktionen auf grobe Unmöglichkeiten.",
-      items: ["Karten-Check für Gäste", "Geschwindigkeits-Clamp gegen Teleports", "Sichtlinie bei Türen & Truhen"],
+      phase: "0.4", track: "ai-sys", owner: "ai", effort: "M", baseStatus: "done", needsOrder: false, deps: ["done-03-coop"],
+      summary: "Erledigt am 01.01.2027: Karten-Check, Höhen-/Sprunggrenze (200 m) und 2-Strahl-Terrain-Sichtlinie bei Interaktionen.",
+      items: ["GuestPlausibilityRules.cs + Tests", "IsPositionAllowedFor & 200 m Sprunggrenze", "2-Strahl-Sichtlinie bei Interaktionen"],
       source: "offene-punkte.md · 10.4 (Q-020)"
     },
     {
       id: "p-10-6", code: "10.6", title: "Drosselung im LAN",
-      phase: "0.4", track: "ai-sys", owner: "ai", effort: "S", baseStatus: "open", needsOrder: false, deps: ["done-03-coop"],
-      summary: "Bewusst verschobene Bandbreiten-/Rate-Limit-Härtung für LAN-Spiele.",
-      items: ["Rate-Limits im LAN ergänzen"],
+      phase: "0.4", track: "ai-sys", owner: "ai", effort: "S", baseStatus: "done", needsOrder: false, deps: ["done-03-coop"],
+      summary: "Erledigt am 01.01.2027: ENet BandwidthLimit/ThrottleConfigure und RpcRateLimiter (120 Anfragen / 1 s).",
+      items: ["RpcRateLimiter.cs + 5 Tests", "ENet ThrottleConfigure(5000, 2, 2)"],
       source: "offene-punkte.md · 10.6"
     },
     {
@@ -359,16 +359,16 @@ window.ROADMAP_DATA = {
     },
     {
       id: "p-11-6", code: "11.6", title: "Host-Hänger beim Höhleneintritt (1–2 Frames)",
-      phase: "0.4", track: "ai-sys", owner: "ai", effort: "S", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "Beim Betreten der Höhle durch einen Gast fallen beim Host ein bis zwei Bilder aus.",
-      items: ["Dungeon-Aufbau beim Host weiter glätten"],
+      phase: "0.4", track: "ai-sys", owner: "ai", effort: "S", baseStatus: "done", needsOrder: false, deps: ["done-031-w3"],
+      summary: "Erledigt am 01.01.2027: Fackeln & Deko werden mit 2 ms/Bild verteilt eingesetzt, wenn ein Gast die Höhle öffnet.",
+      items: ["DungeonBuilder.BuildWithDeferredTorches", "DungeonDecorator.PlanDecorations"],
       source: "offene-punkte.md · 11.6"
     },
     {
       id: "p-15-5", code: "15.5", title: "Doppelten Code in Werkzeugen aufräumen",
-      phase: "0.4", track: "ai-10", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "Desktop- vs. PWA-HTML in Grill-Me zusammenführen und restliche Test-/Tool-Duplikate (z. B. TestPaths.Root) vereinfachen.",
-      items: ["~1.800 Z. Grill-Me Desktop vs. PWA prüfen", "TestPaths.Root in C#-Tests vereinheitlichen"],
+      phase: "0.4", track: "ai-10", owner: "ai", effort: "S", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
+      summary: "TestPaths & Find-Godot am 01.01.2027 gebündelt; offen ist nur noch die Entscheidung zu tools/grill-me/index.html (Desktop) vs. PWA.",
+      items: ["TestPaths in 7 Testdateien erledigt", "Find-Godot in common.ps1 erledigt", "Offen: Grill-Me Desktop-HTML vs. PWA"],
       source: "offene-punkte.md · 15.5 (Q3-002)"
     },
     {

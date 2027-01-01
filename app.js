@@ -511,7 +511,7 @@
     if (doneVisible.length > 0) {
       const strip = el("details", "built-strip");
       strip.open = state.statusFilter === "done" || state.phaseFilter === "done";
-      strip.appendChild(el("summary", "", `▸ Was wir schon haben (${doneVisible.length} erledigte Meilensteine · 0.1 bis 0.3.1 / 3f80882)`));
+      strip.appendChild(el("summary", "", `▸ Was wir schon haben (${doneVisible.length} erledigte Meilensteine · 0.1 bis 0.3.1 / ${ROADMAP_DATA.snapshotCommit})`));
       const grid = el("div", "built-grid");
       for (const n of doneVisible) {
         const card = el("div", "node-card lane-card status-done");
