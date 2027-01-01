@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
   snapshotDate: "01.01.2027",
-  snapshotCommit: "89b111b",
+  snapshotCommit: "3a0c2ff",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -382,9 +382,9 @@ window.ROADMAP_DATA = {
     // --- PATCH 0.5: SOLMARCA ABRUNDEN (Entschieden, wartet auf Auftrag) ---
     {
       id: "p-6-1", code: "6.1", title: "Quest-Reihenfolge & Umzug nach beiden Quests",
-      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "open", needsOrder: true, deps: ["done-04-loot"],
-      summary: "Höhle vor Räubern; Umzug von Gornova & Mahyza erst nach beiden; Ramiros Text & Speranzas Spende anpassen.",
-      items: ["coast_cave → bandits Reihenfolge", "Umzug erst nach beiden Quests", "Ramiros Text & Esperanza-Spende angleichen"],
+      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "done", needsOrder: true, deps: ["done-04-loot"],
+      summary: "Erledigt am 01.01.2027: bandits setzt coast_cave voraus; Umzug von Gornova & Mahyza, Esperanzas Spende und Ramiros Dialog folgen derselben Bedingung.",
+      items: ["coast_cave → bandits Reihenfolge", "Umzug erst nach beiden Quests", "Ramiros Wartedialog & Esperanzas Spende"],
       source: "offene-punkte.md · 6.1 (Q-065)"
     },
     {
@@ -431,23 +431,23 @@ window.ROADMAP_DATA = {
     },
     {
       id: "p-16-7", code: "16.7", title: "Alte Schreine statt Buff-Statuen",
-      phase: "0.5", track: "ai-05", owner: "ai", effort: "M", baseStatus: "open", needsOrder: true, deps: ["done-02-sys"],
-      summary: "Dungeon-Statuen werden zu Alten Schreinen mit drei Entscheidungen: Gold, Skillcheck oder riskanter Pakt.",
-      items: ["Gold-Option, Skillcheck & Risiko-Pakt", "Passende UI & Texte DE/EN"],
+      phase: "0.5", track: "ai-05", owner: "ai", effort: "M", baseStatus: "done", needsOrder: true, deps: ["done-02-sys"],
+      summary: "Erledigt am 01.01.2027: Alter Schrein mit 3 Optionen (Gold, Arkankunde-Probe, riskanter Pakt mit doppeltem Segen & Fluch) samt ShrineWindow & Tests.",
+      items: ["ShrineRules & ShrineWindow", "shrine_pact_curse.tres (DE/EN)", "ShrineRulesTests"],
       source: "offene-punkte.md · 16.7 (Q-017, Q-069)"
     },
     {
       id: "p-16-8", code: "16.8", title: "Truhen füllen sich nach ~2 Std. wieder",
-      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "open", needsOrder: true, deps: ["done-03-prog"],
-      summary: "Geöffnete Oberwelt-Truhen regenerieren sich nach etwa zwei Stunden Host-Spielzeit.",
-      items: ["Zeitstempel im Savegame", "Wiederbefüllung nach ~2 h"],
+      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "done", needsOrder: true, deps: ["done-03-prog"],
+      summary: "Erledigt am 01.01.2027: Host-Spielzeit (PlayTimeSeconds) und OpenedChestTimes füllen gespeicherte Truhen nach 2 Stunden wieder auf.",
+      items: ["ChestRespawnRules (7200 s)", "Abwärtskompatibel mit alten Saves", "ChestRespawnRulesTests"],
       source: "offene-punkte.md · 16.8 (Q2-008, Q3-007)"
     },
     {
       id: "p-9-7", code: "9.7", title: "Vielfältigere Stadtbevölkerung & Grimbarts Bart",
-      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "open", needsOrder: true, deps: ["done-04-audio"],
-      summary: "Mehr optische Abwechslung bei Bewohnern und ein Bart für Bootsmann Grimbart.",
-      items: ["Stadtbevölkerung variieren", "Bart für Bootsmann Grimbart"],
+      phase: "0.5", track: "ai-05", owner: "ai", effort: "S", baseStatus: "done", needsOrder: true, deps: ["done-04-audio"],
+      summary: "Erledigt am 01.01.2027: eigenes boatswain.glb mit Vollbart; Rodrigo (Ork), Elvira (Elfe), Tomás (Zwerg) und Paco (Katze ohne Bart) inkl. Arbeitskleidung.",
+      items: ["boatswain.glb mit Vollbart", "Arbeitskleidung für dwarf/elf/orc/cat", "Puerto Nuevo vielfältiger besetzt"],
       source: "offene-punkte.md · 9.7 (Q-063)"
     },
 
