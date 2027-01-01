@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
   snapshotDate: "01.01.2027",
-  snapshotCommit: "9755464",
+  snapshotCommit: "6f2e98b",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -475,23 +475,23 @@ window.ROADMAP_DATA = {
     },
     {
       id: "p-16-9", code: "16.9", title: "Straße nach Puerta del Rey",
-      phase: "1.0", track: "ai-10", owner: "ai", effort: "L", baseStatus: "open", needsOrder: true, deps: ["done-031-w3", "p-9-11"],
-      summary: "Verbindungsstraße und Nachbarkarten von Trigales/Umland in Richtung Hauptstadt.",
-      items: ["Neue AreaMap-Szenen & Übergänge", "Gegnerlager & Sammelpunkte"],
+      phase: "1.0", track: "ai-10", owner: "ai", effort: "L", baseStatus: "done", needsOrder: true, deps: ["done-031-w3", "p-9-11"],
+      summary: "Erledigt am 01.01.2027: RoadToCapital (Lv 9) mit nahtloser CapitalBorder bei CAPITAL_EAST = -128, Río-Claro-Zollbrücke, 3 Lagern inkl. Boss CustomsChief (Don Rodrigo de la Grano) & Legendary Waagschalen-Zepter.",
+      items: ["RoadToCapital.tscn & Trigales-Ausgang", "CustomsChief & scepter_scales.tres"],
       source: "offene-punkte.md · 16.9 (Q-047)"
     },
     {
       id: "p-16-10", code: "16.10", title: "Hauptstadt Puerta del Rey",
-      phase: "1.0", track: "ai-10", owner: "ai", effort: "L", baseStatus: "open", needsOrder: true, deps: ["p-16-9", "p-6-5"],
-      summary: "Große Hauptstadt von Solmarca (Zielraum Level 1–12, 6–10 Stunden Gesamtspielzeit).",
-      items: ["Stadt-Architektur, Bewohner & Dienste", "Integration in MapWindow & Musik"],
+      phase: "1.0", track: "ai-10", owner: "ai", effort: "L", baseStatus: "done", needsOrder: true, deps: ["p-16-9", "p-6-5"],
+      summary: "Erledigt am 01.01.2027: PuertaDelRey (Lv 10) mit Königspalast, Gildenplatz, Flusskai/Kornspeicher, capital_stock.tres, 5 vertonten Bewohnern (inkl. Ork-Bürgermeister Grashak) & MapWindow-Region Capital.",
+      items: ["PuertaDelRey.tscn & capital_stock.tres", "5 Bewohner, capital.webp & MapWindow"],
       source: "offene-punkte.md · 16.10 (Q-047)"
     },
     {
       id: "p-16-11", code: "16.11", title: "Solmarca-Finale (Schmuggel & Korn)",
-      phase: "1.0", track: "ai-10", owner: "ai", effort: "L", baseStatus: "open", needsOrder: true, deps: ["p-16-10", "p-16-1", "p-16-3", "p-16-4"],
-      summary: "Episodisches Finale von Akt 1, das Kornstollen, Orangenkisten und Wachturm-Spur zusammenführt (inkl. Fraktions-Rufstufe 5).",
-      items: ["Abschluss-Quest & Entscheidungen", "Fraktions-Rufstufe 5 erreichbar"],
+      phase: "1.0", track: "ai-10", owner: "ai", effort: "L", baseStatus: "done", needsOrder: true, deps: ["p-16-10", "p-16-1", "p-16-3", "p-16-4"],
+      summary: "Erledigt am 01.01.2027: Questkette rio_claro_road → solmarca_finale & grashak_tolls mit 3 zweiseitigen Entscheidungen bei Elena bis Rufstufe 5 (König Alonso, Kaiserreich, Handelsgilde).",
+      items: ["3 Quests & 5 Hauptstadt-Dialoge", "3 Endings bis Rufstufe 5 (+3300 / -400)"],
       source: "offene-punkte.md · 16.11 (Q2-020)"
     },
     {
