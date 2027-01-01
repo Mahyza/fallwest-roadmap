@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
   snapshotDate: "01.01.2027",
-  snapshotCommit: "f0eda50",
+  snapshotCommit: "9755464",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -454,23 +454,23 @@ window.ROADMAP_DATA = {
     // --- PATCH 1.0: PUERTA DEL REY & SPIELABEND ---
     {
       id: "p-6-3", code: "6.3", title: "Fraktionen erst bei Kontakt & „Solmarca“",
-      phase: "1.0", track: "ai-10", owner: "ai", effort: "M", baseStatus: "open", needsOrder: true, deps: ["done-04-loot"],
-      summary: "Unentdeckte Fraktionen (Festungsorks) erst beim ersten Kontakt zeigen, Region „Solmarca“ angleichen und Taten für Orks anlegen.",
-      items: ["Fraktionen erst ab Kontakt/Ruf != 0 anzeigen", "Umbenennung „Puerto Nuevo“ → „Solmarca“ klären", "Taten für Festungsorks"],
+      phase: "1.0", track: "ai-10", owner: "ai", effort: "M", baseStatus: "done", needsOrder: true, deps: ["done-04-loot"],
+      summary: "Erledigt am 01.01.2027: Fraktionen im Ruffenster erst ab != 0 (GetKnownFactions, NoFactions-Hinweis), Anzeige auf „Solmarca“ umgestellt (Enum unverändert), Deeds.RespectFortressOrcs & Ork-Optionen bei Rodrigo.",
+      items: ["GetKnownFactions() & NoFactions-Label", "KEY_FACTION_PUERTO_NUEVO = Solmarca", "Deeds.RespectFortressOrcs() & Rodrigo"],
       source: "offene-punkte.md · 6.3 (G5-002, Q-068)"
     },
     {
       id: "p-6-5", code: "6.5 / 6.6", title: "Mehr Gespräche & Volksreaktionen",
-      phase: "1.0", track: "ai-10", owner: "ai", effort: "M", baseStatus: "open", needsOrder: true, deps: ["done-02-story"],
-      summary: "13 von 27 Bewohnern haben aktuell nur zwei Zeilen; mehr Gespräche, Händler, Lehrer und Reaktionen auf das Volk des Spielers.",
-      items: ["6.5 Ausbau der 13 Zweizeiler-Bewohner", "6.6 RaceCondition-Dialogreaktionen"],
+      phase: "1.0", track: "ai-10", owner: "ai", effort: "M", baseStatus: "done", needsOrder: true, deps: ["done-02-story"],
+      summary: "Erledigt am 01.01.2027: Alle 9 letzten Bewohner ohne Dialog ausgebaut (20 → 29 Dateien inkl. DE/EN) sowie RaceCondition (HidesAnswer) in 5 Dialogen (Ork, Elf, Zwerg, Beastfolk, Nicht-Mensch).",
+      items: ["9 neue Dialoge (Tomás bis Fermín)", "RaceCondition.cs + RaceConditionTests.cs"],
       source: "offene-punkte.md · 6.5, 6.6 (G5-006, Q-067)"
     },
     {
       id: "p-9-11", code: "9.11", title: "Weltkarten-Maßstab & Ortslagen angleichen",
-      phase: "1.0", track: "ai-10", owner: "ai", effort: "S", baseStatus: "open", needsOrder: true, deps: ["done-031-w3"],
-      summary: "Neuer Maßstab sowie angeglichene Lage von Trigales und Puerta del Rey auf der Weltkarte.",
-      items: ["build_world_map.py + MapWindow-Abgleich"],
+      phase: "1.0", track: "ai-10", owner: "ai", effort: "S", baseStatus: "done", needsOrder: true, deps: ["done-031-w3"],
+      summary: "Erledigt am 01.01.2027: Weltkarte skaliert auf FIELD_KM = 15 (~480 km Breite); Puerta del Rey (X19) und Trigales (Z21) an der Kutschenroute in build_world_map.py, MapWindow.tscn & weltkarte.md angeglichen.",
+      items: ["FIELD_KM = 15 (~480 km)", "Puerta del Rey X19 / Trigales Z21"],
       source: "offene-punkte.md · 9.11 (Q-064)"
     },
     {
