@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
   snapshotDate: "02.01.2027",
-  snapshotCommit: "41f3b62",
+  snapshotCommit: "f22c9a2",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -208,7 +208,7 @@ window.ROADMAP_DATA = {
       id: "p-2-4", code: "2.4 / 2.5 / 2.10", title: "Spielgefühl, Balance, Klänge & Musik prüfen",
       phase: "0.3.1", track: "human", owner: "human", effort: "M", baseStatus: "open", needsOrder: false, deps: ["p-2-3"],
       summary: "Fast alle Kampf-, XP-, Klang- und Musikwerte sind bisher nur gerechnet oder gemessen — im echten Spiel anhören und bewerten.",
-      items: ["2.4 Kampfgefühl, Balance & ~15 Min/Level", "2.5 Kampf-/Umgebungsklänge anhören", "2.10 Vier Musikstücke anhören + Laufen/Blinzeln/Rolle/Haken über Steam"],
+      items: ["2.4 Kampfgefühl, Balance & ~15 Min/Level", "2.5 Kampf-/Umgebungsklänge anhören", "2.10 Sieben Musikstücke (inkl. Küste, Umland & Boss) anhören + Laufen/Blinzeln/Rolle/Haken über Steam"],
       source: "offene-punkte.md · 2.4, 2.5, 2.10"
     },
     {
@@ -235,39 +235,36 @@ window.ROADMAP_DATA = {
     {
       id: "p-1-10", code: "1.10", title: "Happen & „Neues“ in die Handy-App hochladen",
       phase: "0.3.1", track: "human", owner: "human", effort: "S", baseStatus: "done", needsOrder: false, deps: [],
-      summary: "Grill-Me Runde 5 (14 Fragen), 127 Happen, News und die Verknüpfung zur Projekt-Landkarte sind nach Mahyza/grill-me-data hochgeladen.",
-      items: ["Runde 5 (Q5-001 bis Q5-014) veröffentlicht", "127 Happen, News & Projekt-Landkarte-Link synchronisiert"],
+      summary: "Grill-Me Runde 5 archiviert; 150 Happen, News (Welle 9) und der Link zur Projekt-Landkarte sind nach Mahyza/grill-me-data hochgeladen.",
+      items: ["Runde 5 (Q5-001 bis Q5-014) beantwortet & archiviert", "150 Happen, News (Welle 9) & Projekt-Landkarte-Link synchronisiert"],
       source: "offene-punkte.md · 1.10"
     },
     {
-      id: "p-1-direct", code: "1.3, 1.4, 1.11…", title: "Direkt entscheidbare Design-Fragen",
-      phase: "0.3.1", track: "human", owner: "human", effort: "S", baseStatus: "open", needsOrder: false, deps: [],
-      summary: "Kleine Regel-Entscheidungen, die du jederzeit festlegen kannst (alle live in Grill-Me Runde 5, ohne auf den Playtest warten zu müssen).",
+      id: "p-1-direct", code: "1.3–1.6, 1.11…", title: "Direkt entscheidbare Design-Fragen",
+      phase: "0.3.1", track: "human", owner: "human", effort: "S", baseStatus: "done", needsOrder: false, deps: [],
+      summary: "Erledigt am 02.01.2027 (Welle 9, Grill-Me Runde 5): Alle Fragen beantwortet — 7 Punkte umgesetzt, übrige direkte Regeln bestätigt.",
       items: [
-        "1.3 Kostenersparnis bei SpendsAll-Skills (G2-003, M)",
-        "1.4 Wuchtschlag/Schwerer Schlag/Schildstoß: betäuben vs. wanken (G1-004)",
-        "1.11 Portal nach unten im Kampf sperren? (S1-001 Rest)",
-        "1.13 Gesperrte Items auch in Gesprächen sperren? (G4-007 Rest)",
-        "1.14 XP für „Der Rest der Bande“ (klein vs. groß)",
-        "1.16 Können-Baum 28 Einträge ok?",
-        "1.17 Soll Glut auch Arkankunde trainieren?",
-        "1.22–1.23 Namen auf Weltkarte & Standardsprache",
-        "1.34 Eigener UI-Audio-Regler erst mit 9.3?"
+        "1.3 SpendsAll-Kostenersparnis für Glut & Wut (ResourceCostRules)",
+        "1.4 Wuchtschlag/Schwerer Schlag/Schildstoß → staggered.tres",
+        "1.5 Endlos-Startlevel nach Ø-Gruppenlevel (min. 6)",
+        "1.6 Sanfte, abschaltbare Controller-Zielhilfe (aim_assist)",
+        "1.11 Portal nach unten im Kampf gesperrt (IsFighting)",
+        "1.13 Gesperrte Items auch in Dialogen ausgeschlossen",
+        "1.15 Übungspuppe lädt Wut/Glut/Fokus wieder auf",
+        "1.40 Neue Musik: Küste, Umland & Boss-Override",
+        "Bestätigt: 1.12, 1.14, 1.16–1.23, 1.34, 1.38, 1.41 & 10.10"
       ],
-      source: "offene-punkte.md · Abschnitt 1"
+      source: "offene-punkte.md · Abschnitt 1 (Welle 9)"
     },
     {
-      id: "p-1-play", code: "1.5, 1.9, 1.12…", title: "Zahlen & Regeln nach Playtest bestätigen",
+      id: "p-1-play", code: "1.9, 1.18, 1.24…", title: "Zahlen & Regeln nach Playtest bestätigen",
       phase: "0.4", track: "human", owner: "human", effort: "S", baseStatus: "open", needsOrder: false, deps: ["p-2-4"],
-      summary: "Gesammelte Balance-, Preis- und Komfort-Entscheidungen („Vorschlag, schon so gebaut“), die erst nach echtem Spielen sinnvoll zu entscheiden sind.",
+      summary: "Verbleibende Balance-, Preis- und Komfort-Zahlen (per Q5-011/Q5-012 bis zum internen Test unverändert bestätigt).",
       items: [
-        "1.5 Einstieg Endlosmodus (Level 6?)",
         "1.9 Viele Zahlen/Regeln beim Spielen bestätigen",
-        "1.12 Krabben-Eingang am Wrack (15 m vs. 14 m)",
-        "1.15 Übungspuppe ohne Aufladung ok?",
-        "1.18–1.21 Baltasar, Feuerball, Dual-Wield-Affixe, Wegstoßen",
+        "1.18 Baltasars grüne Auswahl & Affixe",
         "1.24–1.33 Kompass, Kurzhilfe, Preise, Karte, Schmuck, Umschmieden, Tasten, CR 15, Barbier",
-        "1.35–1.41 Legendaries, Drops, Kochen, Elviras Ring, Freunde-Items, Musik, Stein-Farben"
+        "1.35–1.37, 1.39 Legendaries, Drops, Kochen & Freunde-Items"
       ],
       source: "offene-punkte.md · Abschnitt 1"
     },
@@ -596,7 +593,7 @@ window.ROADMAP_DATA = {
       items: [
         "17.1 Emotes, Bestiarium, Fotomodus (Q-058)",
         "17.2 Region Frostmark & 6 Heimatregionen (Q-066)",
-        "17.3 Vibration & Zielhilfe Controller (siehe 1.6)",
+        "17.3 Vibration für Controller (Zielhilfe in Welle 9 umgesetzt)",
         "17.4 Godot-Roboter-NPC (siehe 1.8)",
         "17.5 Boss „Seelentauscher“",
         "17.6 Kazuma an anderem Ort",
