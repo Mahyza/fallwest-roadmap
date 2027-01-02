@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
   snapshotDate: "02.01.2027",
-  snapshotCommit: "d378b8b",
+  snapshotCommit: "41f3b62",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -281,10 +281,10 @@ window.ROADMAP_DATA = {
       source: "offene-punkte.md · 12.2 (Q1-001)"
     },
     {
-      id: "p-12-3", code: "12.3", title: "18 gegenseitige Slice-Zyklen abbauen",
-      phase: "0.4", track: "ai-arch", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "61 → 18 gegenseitige Zyklen abgebaut (Welle 8a: Stats-Basisschicht, AffixEffects geteilt, MapBroadcast/World-Hooks, Buffs/Combat/Players/Proficiencies/Quests entkoppelt).",
-      items: ["Erledigt: 43 Zyklen gelöst (61 → 18)", "Erledigt: SliceCycleTests.cs (Limit 18)", "Offen: restliche 18 Zyklen (Player.cs/Kern)"],
+      id: "p-12-3", code: "12.3", title: "Alle 61 gegenseitigen Slice-Zyklen abbauen",
+      phase: "0.4", track: "ai-arch", owner: "ai", effort: "M", baseStatus: "done", needsOrder: false, deps: ["done-031-w3"],
+      summary: "Erledigt am 02.01.2027: Alle 61 gegenseitigen Abhängigkeiten zwischen Feature-Slices vollständig auf 0 abgebaut (Wellen 8a–8c).",
+      items: ["Welle 8a: 37 → 18 (Stats-Basisschicht, AffixEffects, MapBroadcast)", "Welle 8b: 18 → 5 (Player-Leaf-Slices, World, Quests, Characters, Combat)", "Welle 8c: 5 → 0 (Common/Stats/Ui-Primitiven, ICombatSkill, ISkillCharacter, IEquipmentOwner, SkillTome, Player-Interfaces)", "SliceCycleTests.cs (MAX_MUTUAL_CYCLES = 0 + Richtungs-Guards)"],
       source: "offene-punkte.md · 12.3 (Q1-002)"
     },
     {
