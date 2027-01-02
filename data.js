@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
   snapshotDate: "02.01.2027",
-  snapshotCommit: "a67e3a4",
+  snapshotCommit: "d378b8b",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -281,10 +281,10 @@ window.ROADMAP_DATA = {
       source: "offene-punkte.md · 12.2 (Q1-001)"
     },
     {
-      id: "p-12-3", code: "12.3", title: "37 gegenseitige Slice-Zyklen abbauen",
+      id: "p-12-3", code: "12.3", title: "18 gegenseitige Slice-Zyklen abbauen",
       phase: "0.4", track: "ai-arch", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "61 → 37 gegenseitige Zyklen abgebaut (Welle 7: Trading/Smithing/Stats ↔ World, Quests/Characters ↔ Savegames, Items ↔ Storage, Characters ↔ Dungeon).",
-      items: ["Erledigt: 24 Zyklen gelöst (61 → 37)", "Erledigt: SliceCycleTests.cs (Limit 37)", "Offen: restliche 37 Zyklen"],
+      summary: "61 → 18 gegenseitige Zyklen abgebaut (Welle 8a: Stats-Basisschicht, AffixEffects geteilt, MapBroadcast/World-Hooks, Buffs/Combat/Players/Proficiencies/Quests entkoppelt).",
+      items: ["Erledigt: 43 Zyklen gelöst (61 → 18)", "Erledigt: SliceCycleTests.cs (Limit 18)", "Offen: restliche 18 Zyklen (Player.cs/Kern)"],
       source: "offene-punkte.md · 12.3 (Q1-002)"
     },
     {
