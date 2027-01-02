@@ -1,6 +1,6 @@
 window.ROADMAP_DATA = {
-  snapshotDate: "01.01.2027",
-  snapshotCommit: "6f2e98b",
+  snapshotDate: "02.01.2027",
+  snapshotCommit: "a67e3a4",
   columns: [
     { id: "done", title: "Erledigt (0.1–0.3.1)", sub: "Bereits im Spiel" },
     { id: "0.3.1", title: "Sofort / Blocker", sub: "Release & erste Tests" },
@@ -281,10 +281,10 @@ window.ROADMAP_DATA = {
       source: "offene-punkte.md · 12.2 (Q1-001)"
     },
     {
-      id: "p-12-3", code: "12.3", title: "44 gegenseitige Slice-Zyklen abbauen",
+      id: "p-12-3", code: "12.3", title: "37 gegenseitige Slice-Zyklen abbauen",
       phase: "0.4", track: "ai-arch", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["done-031-w3"],
-      summary: "61 → 44 gegenseitige Zyklen abgebaut (zuletzt 5 weitere: Buffs ↔ Characters/Enemies, Players ↔ Quests/Savegames, Stats ↔ Proficiencies).",
-      items: ["Erledigt: 17 Zyklen gelöst (61 → 44)", "Erledigt: SliceCycleTests.cs (Limit 44)", "Offen: restliche 44 Zyklen"],
+      summary: "61 → 37 gegenseitige Zyklen abgebaut (Welle 7: Trading/Smithing/Stats ↔ World, Quests/Characters ↔ Savegames, Items ↔ Storage, Characters ↔ Dungeon).",
+      items: ["Erledigt: 24 Zyklen gelöst (61 → 37)", "Erledigt: SliceCycleTests.cs (Limit 37)", "Offen: restliche 37 Zyklen"],
       source: "offene-punkte.md · 12.3 (Q1-002)"
     },
     {
@@ -351,10 +351,10 @@ window.ROADMAP_DATA = {
       source: "offene-punkte.md · 10.6"
     },
     {
-      id: "p-11-1", code: "11.1", title: "Hot-Loop-Allokationen (nach Messung)",
-      phase: "0.4", track: "ai-sys", owner: "ai", effort: "M", baseStatus: "open", needsOrder: false, deps: ["p-2-8"],
-      summary: "16 Schleifen mit kleinen Speicheranforderungen je Bild — erst nach echter Messung auf schwachem Rechner (2.8) gezielt optimieren.",
-      items: ["Bone-Cache & Sichtbarkeits-Guard in CharacterModel", "RangedEnemy Root-ShapeCast-Check", "AttackSnapshot-Scan & PotionSlot-Cache", "WorldMap/BuffServer/Hud Puffer"],
+      id: "p-11-1", code: "11.1", title: "Hot-Loop-Allokationen (7 Pfade)",
+      phase: "0.4", track: "ai-sys", owner: "ai", effort: "M", baseStatus: "done", needsOrder: false, deps: ["p-2-8"],
+      summary: "Erledigt am 02.01.2027 (Welle 7): 7 Hot-Loop-Pfade allokationsarm umgebaut, per HotLoopRulesTests abgesichert; OpenMenus/Sounds-Teardown-Guard ergänzt.",
+      items: ["Erledigt: CharacterModel (15 gecachte Knochen & !IsVisibleInTree)", "Erledigt: BuffServer & WorldMap (wiederverwendbare Puffer)", "Erledigt: Hud, PotionSlotComponent, RangedEnemy & AttackSnapshot", "Erledigt: HotLoopRulesTests.cs (8 Tests)"],
       source: "offene-punkte.md · 11.1 (Q6-001)"
     },
     {
